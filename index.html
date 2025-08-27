@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!-- Initial language is Arabic -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title will be set by JavaScript -->
+    <title data-translate-key="pageTitle">هل تحررت فلسطين؟</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cairo Font for Arabic text, and Noto Sans for others -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the page */
+        body {
+            font-family: 'Noto Sans', 'Cairo', sans-serif;
+            transition: background-color 0.5s ease;
+        }
+        /* A darker, more somber background */
+        .blood-bg {
+            background-color: #101010; /* Almost black */
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(128, 0, 0, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(140, 0, 0, 0.3) 0%, transparent 40%);
+        }
+        /* Animation for a slow fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 2.5s ease-out forwards;
+        }
+        /* Custom styles for the language selector */
+        .custom-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 0.7rem center;
+            background-size: 1.2em;
+            padding-right: 2.5rem;
+        }
+    </style>
+</head>
+<body class="blood-bg text-gray-300 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Background Music -->
+    <audio autoplay loop id="background-music">
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/14/audio_a29a3a61c2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Language Selector -->
+    <div class="absolute top-4 left-4 z-10">
+        <label for="language-selector" class="block mb-1 text-xs text-gray-400" data-translate-key="languageLabel">Language</label>
+        <select id="language-selector" class="custom-select bg-gray-800 border border-gray-700 text-white text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5">
+            <!-- Options will be populated by JavaScript -->
+        </select>
+    </div>
+
+    <div id="main-container" class="text-center max-w-lg w-full bg-black bg-opacity-70 p-6 sm:p-8 rounded-2xl shadow-2xl border border-gray-800 backdrop-blur-md fade-in">
+        
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Palestine.svg/1280px-Flag_of_Palestine.svg.png" 
+             alt="علم فلسطين" 
+             class="w-28 sm:w-32 mx-auto mb-6 rounded shadow-lg filter grayscale hover:grayscale-0 transition duration-500"
+             onerror="this.onerror=null;this.src='https://placehold.co/128x85/000000/ffffff?text=فلسطين';">
+
+        <div class="mb-8">
+            <img src="https://i.pinimg.com/564x/e1/e1/5a/e1e15a1b37381a12e3ded880f08a47a1.jpg" 
+                 alt="أطفال فلسطين" 
+                 class="w-40 h-40 sm:w-48 sm:h-48 object-cover rounded-full mx-auto mb-4 border-4 border-gray-700 shadow-md filter grayscale"
+                 onerror="this.onerror=null;this.src='https://placehold.co/192x192/333333/ffffff?text=طفل';">
+            <h1 class="text-2xl sm:text-3xl font-bold text-red-700 animate-pulse" data-translate-key="questionHeader">أطفال فلسطين يسألون بقلوب دامعة</h1>
+            <p class="text-xl sm:text-2xl mt-2 text-gray-400" data-translate-key="mainQuestion">هل تحررت فلسطين؟</p>
+        </div>
+
+        <div id="choice-container" class="flex justify-center gap-4">
+            <button id="yes-btn" class="bg-gray-700 hover:bg-gray-800 text-gray-300 font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105 duration-300 shadow-md" data-translate-key="yesBtn">نعم</button>
+            <button id="no-btn" class="bg-red-900 hover:bg-red-800 text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105 duration-300 shadow-lg" data-translate-key="noBtn">لا</button>
+        </div>
+
+        <div id="excuse-container" class="hidden mt-6">
+            <label for="excuse" class="block mb-2 text-lg text-gray-400" data-translate-key="whyLabel">لماذا لا؟</label>
+            <textarea id="excuse" rows="3" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-red-600 transition" data-translate-key-placeholder="excusePlaceholder"></textarea>
+            <button id="submit-excuse-btn" class="mt-4 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300 shadow-md" data-translate-key="submitBtn">أرسل العذر</button>
+        </div>
+
+        <p id="final-message" class="hidden mt-6 text-md sm:text-lg text-gray-400 leading-relaxed"></p>
+        
+        <p class="mt-8 text-lg sm:text-xl text-gray-500 font-semibold" data-translate-key="prayer">لا تنسونا من الدعاء</p>
+    </div>
+    
+    <!-- Developer Credit Footer -->
+    <footer class="absolute bottom-4 text-center w-full text-gray-600 text-sm">
+        <a href="https://www.instagram.com/omar_nabil.8?igsh=b29lZHNvZW85bjAy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition-colors">
+            developed by omar nabil
+        </a>
+    </footer>
+
+    <script>
+        // --- TRANSLATION DATA ---
+const translations = {
+  'ar': {
+    name: 'العربية',
+    languageLabel: 'اللغة',
+    pageTitle: 'هل تحررت فلسطين؟',
+    questionHeader: 'أطفال فلسطين يسألون بقلوب دامعة',
+    mainQuestion: 'هل تحررت فلسطين؟',
+    yesBtn: 'نعم',
+    noBtn: 'لا',
+    whyLabel: 'لماذا لا؟',
+    excusePlaceholder: 'اكتب عذرك ...',
+    submitBtn: 'أرسل العذر',
+    finalMessage: 'عذرك لم يصل لاطفال غزه واهلها بسبب أن هذا الموقع بدون سيرفرات،<br>ولكنه وصل لله الذي رفع السماء بغير عمد.<br><span class="font-bold text-red-500 mt-2 block">أسأل الله أن يسمحنا واياكم في تقصيرنا وتخاذلانا مع اهلنا في غزه.</span>',
+    yesMessage: 'سيأتي ذلك اليوم قريبًا...فإن نصر الله قريب.',
+    prayer: 'لا تنسونا من الدعاء'
+  },
+  'en': {
+    name: 'English',
+    languageLabel: 'Language',
+    pageTitle: 'Has Palestine Been Freed?',
+    questionHeader: "Palestine's children ask with tearful hearts",
+    mainQuestion: 'Has Palestine been freed?',
+    yesBtn: 'Yes',
+    noBtn: 'No',
+    whyLabel: 'Why not?',
+    excusePlaceholder: 'Write your excuse here...',
+    submitBtn: 'Send Excuse',
+    finalMessage: 'Your excuse was not received by the children of Gaza and its people because this is a serverless site,<br>but it reached Allah who raised the sky without pillars.<br><span class="font-bold text-red-500 mt-2 block">I ask Allah to forgive us and you for our shortcomings and negligence towards our people in Gaza.</span>',
+    yesMessage: 'That day will come soon... for indeed the victory of Allah is near.',
+    prayer: 'Do not forget us in your prayers'
+  },
+  'es': {
+    name: 'Español',
+    languageLabel: 'Idioma',
+    pageTitle: '¿Ha sido liberada Palestina?',
+    questionHeader: 'Los niños de Palestina preguntan con corazones llorosos',
+    mainQuestion: '¿Ha sido liberada Palestina?',
+    yesBtn: 'Sí',
+    noBtn: 'No',
+    whyLabel: '¿Por qué no?',
+    excusePlaceholder: 'Escribe tu excusa aquí...',
+    submitBtn: 'Enviar Excusa',
+    finalMessage: 'Tu excusa no llegó a los niños y al pueblo de Gaza porque este es un sitio sin servidor,<br>pero sí llegó a Dios, quien levantó el cielo sin columnas.<br><span class="font-bold text-red-500 mt-2 block">Le pido a Dios que nos perdone a nosotros y a ustedes por nuestras faltas y negligencias hacia nuestro pueblo en Gaza.</span>',
+    yesMessage: 'Ese día llegará pronto... porque la victoria de Dios está cerca.',
+    prayer: 'No nos olviden en sus oraciones'
+  },
+  'fr': {
+    name: 'Français',
+    languageLabel: 'Langue',
+    pageTitle: 'La Palestine a-t-elle été libérée ?',
+    questionHeader: 'Les enfants de Palestine demandent le cœur en larmes',
+    mainQuestion: 'La Palestine a-t-elle été libérée ?',
+    yesBtn: 'Oui',
+    noBtn: 'Non',
+    whyLabel: 'Pourquoi pas ?',
+    excusePlaceholder: 'Écrivez votre excuse ici...',
+    submitBtn: 'Envoyer l\'excuse',
+    finalMessage: 'Votre excuse n\'a pas atteint les enfants et le peuple de Gaza car ce site est sans serveur,<br>mais elle est parvenue à Dieu qui a élevé le ciel sans piliers.<br><span class="font-bold text-red-500 mt-2 block">Je demande à Dieu de nous pardonner, vous et nous, pour nos manquements et notre négligence envers notre peuple à Gaza.</span>',
+    yesMessage: 'Ce jour viendra bientôt... car la victoire de Dieu est proche.',
+    prayer: 'Ne nous oubliez pas dans vos prières'
+  },
+  'de': {
+    name: 'Deutsch',
+    languageLabel: 'Sprache',
+    pageTitle: 'Wurde Palästina befreit?',
+    questionHeader: 'Die Kinder Palästinas fragen mit weinenden Herzen',
+    mainQuestion: 'Wurde Palästina befreit?',
+    yesBtn: 'Ja',
+    noBtn: 'Nein',
+    whyLabel: 'Warum nicht?',
+    excusePlaceholder: 'Schreiben Sie hier Ihre Ausrede...',
+    submitBtn: 'Ausrede senden',
+    finalMessage: 'Ihre Ausrede erreichte die Kinder und Menschen in Gaza nicht, da dies eine serverlose Seite ist,<br>aber sie erreichte Allah, der den Himmel ohne Säulen erhob.<br><span class="font-bold text-red-500 mt-2 block">Ich bitte Allah, uns und Ihnen unsere Versäumnisse und Nachlässigkeit gegenüber unserem Volk in Gaza zu vergeben.</span>',
+    yesMessage: 'Dieser Tag wird bald kommen... denn Allahs Sieg ist nahe.',
+    prayer: 'Vergessen Sie uns nicht in Ihren Gebeten'
+  },
+  'ru': {
+    name: 'Русский',
+    languageLabel: 'Язык',
+    pageTitle: 'Освобождена ли Палестина?',
+    questionHeader: 'Дети Палестины спрашивают со слезами на глазах',
+    mainQuestion: 'Освобождена ли Палестина?',
+    yesBtn: 'Да',
+    noBtn: 'Нет',
+    whyLabel: 'Почему нет?',
+    excusePlaceholder: 'Напишите свое оправдание здесь...',
+    submitBtn: 'Отправить',
+    finalMessage: 'Ваше оправдание не дошло до детей и жителей Газы, так как это сайт без сервера,<br>но оно достигло Аллаха, который воздвиг небо без опор.<br><span class="font-bold text-red-500 mt-2 block">Я прошу Аллаха простить нас и вас за наши упущения и небрежность по отношению к нашему народу в Газе.</span>',
+    yesMessage: 'Этот день скоро наступит... поистине помощь Аллаха близка.',
+    prayer: 'Не забывайте нас в своих молитвах'
+  },
+  'zh': {
+    name: '中文',
+    languageLabel: '语言',
+    pageTitle: '巴勒斯坦解放了吗？',
+    questionHeader: '巴勒斯坦的孩子们含泪问道',
+    mainQuestion: '巴勒斯坦解放了吗？',
+    yesBtn: '是',
+    noBtn: '不',
+    whyLabel: '为什么不？',
+    excusePlaceholder: '在这里写下你的借口...',
+    submitBtn: '发送借口',
+    finalMessage: '你的借口没有传达到加沙的孩子和人民，因为这是一个无服务器的网站，<br>但它已经传达到那位无柱擎天的真主那里。<br><span class="font-bold text-red-500 mt-2 block">我祈求真主宽恕我们和你们在对加沙同胞的疏忽与不足。</span>',
+    yesMessage: '那一天很快就会到来……真主的胜利确实临近。',
+    prayer: '请不要在祷告中忘记我们'
+  },
+  'ja': {
+    name: '日本語',
+    languageLabel: '言語',
+    pageTitle: 'パレスチナは解放されましたか？',
+    questionHeader: 'パレスチナの子供たちは涙ながらに問いかけます',
+    mainQuestion: 'パレスチナは解放されましたか？',
+    yesBtn: 'はい',
+    noBtn: 'いいえ',
+    whyLabel: 'なぜ？',
+    excusePlaceholder: 'ここに言い訳を書いてください...',
+    submitBtn: '送信',
+    finalMessage: 'あなたの言い訳はガザの子供たちと人々には届きませんでした。なぜならこのサイトにはサーバーがないからです。<br>しかし、それは柱なしに天を支えられた神に届きました。<br><span class="font-bold text-red-500 mt-2 block">私たちとあなたのガザの人々に対する怠慢と過失を神が許してくださるよう祈ります。</span>',
+    yesMessage: 'その日は間もなく訪れるでしょう…確かに神の勝利は近い。',
+    prayer: '祈りの中で私たちを忘れないでください'
+  },
+  'ko': {
+    name: '한국어',
+    languageLabel: '언어',
+    pageTitle: '팔레스타인이 해방되었습니까?',
+    questionHeader: '팔레스타인의 아이들이 눈물로 묻습니다',
+    mainQuestion: '팔레스타인이 해방되었습니까?',
+    yesBtn: '예',
+    noBtn: '아니요',
+    whyLabel: '왜 아니요?',
+    excusePlaceholder: '여기에 변명을 작성하세요...',
+    submitBtn: '보내기',
+    finalMessage: '당신의 변명은 가자 아이들과 사람들에게 전달되지 않았습니다. 이 사이트는 서버가 없기 때문입니다.<br>그러나 그것은 기둥 없이 하늘을 세우신 하나님께 닿았습니다。<br><span class="font-bold text-red-500 mt-2 block">하나님께서 우리와 당신의 가자에 대한 태만과 부족을 용서하시길 빕니다。</span>',
+    yesMessage: '그날은 곧 올 것입니다… 분명 하나님의 승리는 가까이 있습니다。',
+    prayer: '기도에서 우리를 잊지 마세요'
+  },
+  'hi': {
+    name: 'हिन्दी',
+    languageLabel: 'भाषा',
+    pageTitle: 'क्या फ़िलिस्तीन आज़ाद हो गया है?',
+    questionHeader: 'फ़िलिस्तीन के बच्चे रोते हुए दिलों से पूछते हैं',
+    mainQuestion: 'क्या फ़िलिस्तीन आज़ाद हो गया है?',
+    yesBtn: 'हाँ',
+    noBtn: 'नहीं',
+    whyLabel: 'क्यों नहीं?',
+    excusePlaceholder: 'अपना बहाना यहाँ लिखें...',
+    submitBtn: 'बहाना भेजें',
+    finalMessage: 'आपका बहाना ग़ज़ा के बच्चों और लोगों तक नहीं पहुँचा क्योंकि यह एक सर्वर रहित साइट है,<br>लेकिन यह उस अल्लाह तक पहुँच गया जिसने बिना स्तंभों के आकाश को उठाया।<br><span class="font-bold text-red-500 mt-2 block">मैं अल्लाह से प्रार्थना करता हूँ कि वह हमें और आपको हमारी कमियों और लापरवाही के लिए माफ़ करे।</span>',
+    yesMessage: 'वह दिन जल्द ही आएगा... निस्संदेह अल्लाह की विजय निकट है।',
+    prayer: 'हमें अपनी दुआओं में याद रखें'
+  },
+  'tr': {
+    name: 'Türkçe',
+    languageLabel: 'Dil',
+    pageTitle: 'Filistin Özgürleşti mi?',
+    questionHeader: 'Filistinli çocuklar ağlayan kalplerle soruyor',
+    mainQuestion: 'Filistin özgürleşti mi?',
+    yesBtn: 'Evet',
+    noBtn: 'Hayır',
+    whyLabel: 'Neden hayır?',
+    excusePlaceholder: 'Mazeretinizi buraya yazın...',
+    submitBtn: 'Gönder',
+    finalMessage: 'Mazeretiniz Gazze\'nin çocuklarına ve halkına ulaşmadı çünkü bu sunucusuz bir site,<br>ama göğü direksiz yükselten Allah\'a ulaştı.<br><span class="font-bold text-red-500 mt-2 block">Allah\'tan, Gazze\'deki kardeşlerimize karşı eksikliklerimiz ve ihmallerimiz için bizi ve sizi affetmesini diliyorum.</span>',
+    yesMessage: 'O gün yakında gelecek... çünkü Allah\'ın zaferi yakındır.',
+    prayer: 'Dualarınızda bizi unutmayın'
+  },
+  'pt': {
+    name: 'Português',
+    languageLabel: 'Idioma',
+    pageTitle: 'A Palestina foi libertada?',
+    questionHeader: 'As crianças da Palestina perguntam com corações chorosos',
+    mainQuestion: 'A Palestina foi libertada?',
+    yesBtn: 'Sim',
+    noBtn: 'Não',
+    whyLabel: 'Por quê não?',
+    excusePlaceholder: 'Escreva sua desculpa aqui...',
+    submitBtn: 'Enviar',
+    finalMessage: 'Sua desculpa não chegou às crianças e ao povo de Gaza porque este é um site sem servidor,<br>mas chegou a Deus, que levantou o céu sem pilares.<br><span class="font-bold text-red-500 mt-2 block">Peço a Deus que perdoe a nós e a vocês por nossas falhas e negligência com nosso povo em Gaza.</span>',
+    yesMessage: 'Esse dia chegará em breve... pois a vitória de Deus está próxima.',
+    prayer: 'Não se esqueça de nós em suas orações'
+  },
+  'it': {
+    name: 'Italiano',
+    languageLabel: 'Lingua',
+    pageTitle: 'La Palestina è stata liberata?',
+    questionHeader: 'I bambini della Palestina chiedono con cuori in lacrime',
+    mainQuestion: 'La Palestina è stata liberata?',
+    yesBtn: 'Sì',
+    noBtn: 'No',
+    whyLabel: 'Perché no?',
+    excusePlaceholder: 'Scrivi qui la tua scusa...',
+    submitBtn: 'Invia',
+    finalMessage: 'La tua scusa non è arrivata ai bambini e al popolo di Gaza perché questo è un sito senza server,<br>ma è arrivata a Dio che ha innalzato il cielo senza pilastri.<br><span class="font-bold text-red-500 mt-2 block">Chiedo a Dio di perdonare noi e voi per le nostre mancanze e negligenze verso il nostro popolo a Gaza.</span>',
+    yesMessage: 'Quel giorno arriverà presto... poiché la vittoria di Dio è vicina.',
+    prayer: 'Non dimenticarci nelle tue preghiere'
+  },
+  'fa': {
+    name: 'فارسی',
+    languageLabel: 'زبان',
+    pageTitle: 'آیا فلسطین آزاد شده است؟',
+    questionHeader: 'کودکان فلسطین با دل‌های اشکبار می‌پرسند',
+    mainQuestion: 'آیا فلسطین آزاد شده است؟',
+    yesBtn: 'بله',
+    noBtn: 'نه',
+    whyLabel: 'چرا نه؟',
+    excusePlaceholder: 'بهانه خود را اینجا بنویسید...',
+    submitBtn: 'ارسال',
+    finalMessage: 'بهانه شما به کودکان و مردم غزه نرسید زیرا این یک سایت بدون سرور است،<br>اما به خداوندی رسید که آسمان را بی‌ستون برافراشت.<br><span class="font-bold text-red-500 mt-2 block">از خداوند می‌خواهم ما و شما را به خاطر کوتاهی‌ها و غفلت‌هایمان نسبت به مردم غزه ببخشد.</span>',
+    yesMessage: 'آن روز به زودی خواهد آمد... زیرا پیروزی خدا نزدیک است.',
+    prayer: 'ما را در دعاهای خود فراموش نکنید'
+  },
+  'ur': {
+    name: 'اردو',
+    languageLabel: 'زبان',
+    pageTitle: 'کیا فلسطین آزاد ہو گیا ہے؟',
+    questionHeader: 'فلسطین کے بچے آنسو بھری آنکھوں سے پوچھتے ہیں',
+    mainQuestion: 'کیا فلسطین آزاد ہو گیا ہے؟',
+    yesBtn: 'ہاں',
+    noBtn: 'نہیں',
+    whyLabel: 'کیوں نہیں؟',
+    excusePlaceholder: 'یہاں اپنا عذر لکھیں...',
+    submitBtn: 'عذر بھیجیں',
+    finalMessage: 'آپ کا عذر غزہ کے بچوں اور لوگوں تک نہیں پہنچا کیونکہ یہ ایک بغیر سرور کی سائٹ ہے،<br>لیکن یہ اللہ تک پہنچ گیا جس نے بغیر ستونوں کے آسمان کو بلند کیا۔<br><span class="font-bold text-red-500 mt-2 block">میں اللہ سے دعا کرتا ہوں کہ وہ ہمیں اور آپ کو غزہ کے لوگوں کے ساتھ ہماری کوتاہیوں اور غفلت پر معاف کرے۔</span>',
+    yesMessage: 'وہ دن جلد آئے گا... بے شک اللہ کی فتح قریب ہے۔',
+    prayer: 'ہمیں اپنی دعاوں میں یاد رکھیں'
+  },
+  'bn': {
+    name: 'বাংলা',
+    languageLabel: 'ভাষা',
+    pageTitle: 'ফিলিস্তিন কি মুক্ত হয়েছে?',
+    questionHeader: 'ফিলিস্তিনের শিশুরা অশ্রুসিক্ত হৃদয়ে জিজ্ঞাসা করে',
+    mainQuestion: 'ফিলিস্তিন কি মুক্ত হয়েছে?',
+    yesBtn: 'হ্যাঁ',
+    noBtn: 'না',
+    whyLabel: 'কেন নয়?',
+    excusePlaceholder: 'এখানে আপনার অজুহাত লিখুন...',
+    submitBtn: 'পাঠান',
+    finalMessage: 'আপনার অজুহাত গাজা’র শিশু ও মানুষের কাছে পৌঁছায়নি কারণ এটি একটি সার্ভারবিহীন সাইট,<br>কিন্তু এটি আল্লাহর কাছে পৌঁছেছে যিনি স্তম্ভ ছাড়া আকাশ উত্তোলন করেছেন।<br><span class="font-bold text-red-500 mt-2 block">আমি আল্লাহর কাছে প্রার্থনা করি তিনি আমাদের এবং আপনাদের গাজা’র জনগণের প্রতি অবহেলা ও ব্যর্থতার জন্য ক্ষমা করুন।</span>',
+    yesMessage: 'সেই দিন শীঘ্রই আসবে... নিশ্চয়ই আল্লাহর বিজয় নিকটে।',
+    prayer: 'আমাদেরকে আপনার দোয়ায় ভুলবেন না'
+  },
+  'id': {
+    name: 'Bahasa Indonesia',
+    languageLabel: 'Bahasa',
+    pageTitle: 'Apakah Palestina telah dibebaskan?',
+    questionHeader: 'Anak-anak Palestina bertanya dengan hati yang berlinang air mata',
+    mainQuestion: 'Apakah Palestina telah dibebaskan?',
+    yesBtn: 'Ya',
+    noBtn: 'Tidak',
+    whyLabel: 'Mengapa tidak?',
+    excusePlaceholder: 'Tulis alasanmu di sini...',
+    submitBtn: 'Kirim Alasan',
+    finalMessage: 'Alasanmu tidak sampai kepada anak-anak dan rakyat Gaza karena situs ini tanpa server,<br>tetapi telah sampai kepada Allah yang meninggikan langit tanpa tiang.<br><span class="font-bold text-red-500 mt-2 block">Aku memohon kepada Allah agar mengampuni kita dan kalian atas kelalaian dan kekurangan kita terhadap saudara-saudara kita di Gaza.</span>',
+    yesMessage: 'Hari itu akan segera datang... sesungguhnya kemenangan Allah sudah dekat.',
+    prayer: 'Jangan lupakan kami dalam doamu'
+}
+}
+
+
+        // --- DOM ELEMENTS ---
+        const choiceContainer = document.getElementById('choice-container');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const excuseContainer = document.getElementById('excuse-container');
+        const submitExcuseBtn = document.getElementById('submit-excuse-btn');
+        const finalMessage = document.getElementById('final-message');
+        const languageSelector = document.getElementById('language-selector');
+        const excuseTextarea = document.getElementById('excuse');
+
+        // --- FUNCTIONS ---
+        function switchLanguage(lang) {
+            const langData = translations[lang];
+            if (!langData) return;
+
+            document.querySelectorAll('[data-translate-key]').forEach(el => {
+                const key = el.getAttribute('data-translate-key');
+                if (langData[key]) el.innerHTML = langData[key];
+            });
+
+            const placeholderKey = excuseTextarea.getAttribute('data-translate-key-placeholder');
+            if (langData[placeholderKey]) excuseTextarea.placeholder = langData[placeholderKey];
+
+            document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+        }
+
+        function populateLanguageSelector() {
+            for (const langCode in translations) {
+                const option = document.createElement('option');
+                option.value = langCode;
+                option.textContent = translations[langCode].name;
+                languageSelector.appendChild(option);
+            }
+            languageSelector.value = 'ar';
+        }
+
+        // --- EVENT LISTENERS ---
+        noBtn.addEventListener('click', () => {
+            choiceContainer.classList.add('hidden');
+            excuseContainer.classList.remove('hidden');
+        });
+
+        yesBtn.addEventListener('click', () => {
+            const currentLang = document.documentElement.lang;
+            finalMessage.textContent = translations[currentLang].yesMessage;
+            finalMessage.classList.remove('hidden');
+            choiceContainer.classList.add('hidden');
+        });
+
+        submitExcuseBtn.addEventListener('click', () => {
+            const currentLang = document.documentElement.lang;
+            excuseContainer.classList.add('hidden');
+            finalMessage.innerHTML = translations[currentLang].finalMessage;
+            finalMessage.classList.remove('hidden');
+        });
+
+        languageSelector.addEventListener('change', (event) => {
+            switchLanguage(event.target.value);
+        });
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            populateLanguageSelector();
+            switchLanguage('ar'); // Set initial language to Arabic
+        });
+    </script>
+
+</body>
+</html>
